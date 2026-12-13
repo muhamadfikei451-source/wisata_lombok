@@ -1,0 +1,304 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5faf6;
+    color: #173d34;
+}
+
+/* NAVIGASI */
+header {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3, 45, 39, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffd36a;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #ffd36a;
+    color: #063f3b;
+}
+
+/* HERO / BACKGROUND */
+.hero {
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background:
+        linear-gradient(rgba(0,35,32,.55), rgba(0,35,32,.55)),
+        url("images/rinjani.jpg") center/cover no-repeat;
+    animation: zoomBackground 10s ease-in-out infinite alternate;
+}
+
+/* ANIMASI ZOOM LATAR */
+@keyframes zoomBackground {
+    from {
+        background-size: 100% 100%;
+    }
+    to {
+        background-size: 115% 115%;
+    }
+}
+
+/* EFEK CAHAYA BERGERAK */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 211, 106, 0.16);
+    border-radius: 50%;
+    filter: blur(70px);
+    top: 10%;
+    left: -100px;
+    animation: cahaya 8s infinite alternate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(30, 190, 160, 0.2);
+    border-radius: 50%;
+    filter: blur(80px);
+    bottom: -100px;
+    right: -100px;
+    animation: cahaya 10s infinite alternate-reverse;
+}
+
+@keyframes cahaya {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(80px, -50px);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    color: white;
+    animation: muncul 1.5s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px #0008;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #ffd36a;
+    color: #063f3b;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #0003;
+}
+
+/* KONTEN */
+.container {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.container h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #146b57;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #00000012;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px #00000025;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+.card h3 {
+    padding: 18px 15px 8px;
+    color: #146b57;
+}
+
+.card p {
+    padding: 0 18px 25px;
+    line-height: 1.8;
+    color: #66766f;
+}
+
+/* FOOTER */
+footer {
+    background: #032e2a;
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+}
+
+footer span {
+    color: #ffd36a;
+}
+
+/* TAMPILAN HP */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 50px 20px;
+    }
+}
+
+
+/* BACKGROUND BERBEDA SETIAP HALAMAN */
+
+.hero-home {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/lombok.jpg");
+}
+
+.hero-destinasi {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/destinasi.jpg");
+}
+
+.hero-pantai {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/indah.jpg");
+}
+
+.hero-gunung {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/rinjani.jpg");
+}
+
+.hero-budaya {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/budaya.jpg");
+}
+
+.hero-kuliner {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/kuliner.jpg");
+}
+
+.hero-kontak {
+    background-image:
+        linear-gradient(#002d294d, #002d2966),
+        url("images/kontak.jpg");
+}
